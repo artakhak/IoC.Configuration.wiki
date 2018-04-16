@@ -56,15 +56,14 @@ In code based configuration, the modules can be passed as parameters in chained 
 Example of configuration file is shown below.
 
 Here is an example of configuring and starting the container:
-`OROptimizer.Diagnostics.Log.LogHelper.RegisterContext(new LogHelper4TestsContext());
+`
+OROptimizer.Diagnostics.Log.LogHelper.RegisterContext(new LogHelper4TestsContext());
 TestsSharedLibrary.TestsHelper.SetupLogger();
 
 var diContainerBuilder = new DiContainerBuilder.DiContainerBuilder();
 
 using (var containerInfo = diContainerBuilder.StartFileBasedDi(
-
                                     new FileBasedConfigurationFileContentsProvider(
-
                                         Path.Combine(Helpers.TestsEntryAssemblyFolder, "IoCConfiguration1.xml")),
                                     Helpers.TestsEntryAssemblyFolder,
                                     (sender, e) =>
@@ -78,10 +77,6 @@ using (var containerInfo = diContainerBuilder.StartFileBasedDi(
     Assert.IsNotNull(containerInfo.DiContainer.Resolve<IInterface6>());`
 
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-Sample license text.
--->
-
 <!--
    The XML configuration file is validated against schema file IoC.Configuration.Schema.2F7CE7FF-CB22-40B0-9691-EAC689C03A36.xsd, 
    which can be found in folder IoC.Cnfiguration.Content in output directory. 
