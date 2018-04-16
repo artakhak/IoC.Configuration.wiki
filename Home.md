@@ -56,24 +56,23 @@ In code based configuration, the modules can be passed as parameters in chained 
 Example of configuration file is shown below.
 
 Here is an example of configuring and starting the container:
-
-OROptimizer.Diagnostics.Log.LogHelper.RegisterContext(new LogHelper4TestsContext());
+`OROptimizer.Diagnostics.Log.LogHelper.RegisterContext(new LogHelper4TestsContext());
 TestsSharedLibrary.TestsHelper.SetupLogger();
 
-var diContainerBuilder = new DiContainerBuilder.DiContainerBuilder();<br>
-using (var containerInfo = diContainerBuilder.StartFileBasedDi(<br>
-                                    new FileBasedConfigurationFileContentsProvider(<br>
-                                        Path.Combine(Helpers.TestsEntryAssemblyFolder, "IoCConfiguration1.xml")),<br>
-                                    Helpers.TestsEntryAssemblyFolder,<br>
-                                    (sender, e) =><br>
-                                    {<br>
-                                        // Replace some elements in e.XmlDocument if needed, before the configuration is loaded.<br>
-                                    })<br>
-                                   .WithoutPresetDiContainer()<br>
-                                   .AddAdditionalDiModules(new TestDiModule())<br>
-                                   .RegisterModules()<br>
-                                   .Start()) <br>       
-    Assert.IsNotNull(containerInfo.DiContainer.Resolve<IInterface6>());
+var diContainerBuilder = new DiContainerBuilder.DiContainerBuilder();
+using (var containerInfo = diContainerBuilder.StartFileBasedDi(
+                                    new FileBasedConfigurationFileContentsProvider(
+                                        Path.Combine(Helpers.TestsEntryAssemblyFolder, "IoCConfiguration1.xml")),
+                                    Helpers.TestsEntryAssemblyFolder,
+                                    (sender, e) =>
+                                    {
+                                        // Replace some elements in e.XmlDocument if needed, before the configuration is loaded.
+                                    })
+                                   .WithoutPresetDiContainer()
+                                   .AddAdditionalDiModules(new TestDiModule())
+                                   .RegisterModules()
+                                   .Start())        
+    Assert.IsNotNull(containerInfo.DiContainer.Resolve<IInterface6>());`
 
 <?xml version="1.0" encoding="utf-8"?>
 <!--
