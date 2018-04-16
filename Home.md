@@ -58,6 +58,7 @@ Example of configuration file is shown below.
 Here is an example of configuring and starting the container:
 
 `
+
 OROptimizer.Diagnostics.Log.LogHelper.RegisterContext(new LogHelper4TestsContext());
 TestsSharedLibrary.TestsHelper.SetupLogger();
 
