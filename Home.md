@@ -79,6 +79,8 @@ using (var containerInfo = diContainerBuilder.StartFileBasedDi(
                                    .Start())        
     Assert.IsNotNull(containerInfo.DiContainer.Resolve<IInterface6>());`
 
+**The configuration file IoCConfiguration1.xml**
+
 <?xml version="1.0" encoding="utf-8"?>
 <!--
    The XML configuration file is validated against schema file IoC.Configuration.Schema.2F7CE7FF-CB22-40B0-9691-EAC689C03A36.xsd, 
