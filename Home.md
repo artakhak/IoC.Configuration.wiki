@@ -56,33 +56,24 @@ In code based configuration, the modules can be passed as parameters in chained 
 Example of configuration file is shown below.
 
 Here is an example of configuring and starting the container:
-[TestClass]
-public class GitHubWikiDemoCodeTests
-{
-    [TestMethod]
-    public void FileConfigurationExample1()
-    {
-        OROptimizer.Diagnostics.Log.LogHelper.RegisterContext(new LogHelper4TestsContext());
-        TestsSharedLibrary.TestsHelper.SetupLogger();
 
-        var diContainerBuilder = new DiContainerBuilder.DiContainerBuilder();
-        using (var containerInfo = diContainerBuilder.StartFileBasedDi(
-                                            new FileBasedConfigurationFileContentsProvider(
-                                                Path.Combine(Helpers.TestsEntryAssemblyFolder, "IoCConfiguration1.xml")),
-                                            Helpers.TestsEntryAssemblyFolder,
-                                            (sender, e) =>
-                                            {
-                                                // Replace some elements in e.XmlDocument if needed, before the configuration is loaded.
-                                            })
-                                           .WithoutPresetDiContainer()
-                                           .AddAdditionalDiModules(new TestDiModule())
-                                           .RegisterModules()
-                                           .Start())
-        {
-            Assert.IsNotNull(containerInfo.DiContainer.Resolve<IInterface6>());
-        }
-    }
-}
+**OROptimizer.Diagnostics.Log.LogHelper.RegisterContext(new LogHelper4TestsContext());**
+**TestsSharedLibrary.TestsHelper.SetupLogger();**
+
+**var diContainerBuilder = new DiContainerBuilder.DiContainerBuilder();**
+**using (var containerInfo = diContainerBuilder.StartFileBasedDi(**
+                                    **new FileBasedConfigurationFileContentsProvider(**
+                                        **Path.Combine(Helpers.TestsEntryAssemblyFolder, "IoCConfiguration1.xml")),**
+                                    **Helpers.TestsEntryAssemblyFolder,**
+                                    **(sender, e) =>**
+                                    **{**
+                                        **// Replace some elements in e.XmlDocument if needed, before the configuration is loaded.**
+                                    **})**
+                                   **.WithoutPresetDiContainer()**
+                                   **.AddAdditionalDiModules(new TestDiModule())**
+                                   **.RegisterModules()**
+                                   **.Start())        **
+    **Assert.IsNotNull(containerInfo.DiContainer.Resolve<IInterface6>());**
 
 
 <?xml version="1.0" encoding="utf-8"?>
