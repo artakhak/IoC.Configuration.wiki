@@ -10,8 +10,7 @@ In code based configuration, the modules can be passed as parameters in chained 
  
 **Below is an example of specifying bindings in AddServiceRegistrations() method in a subclass of IoC.Configuration.DiContainer.ModuleAbstr (note the example is taken from test project so the class names are not user friendly).**
 `
-protected override void AddServiceRegistrations()
-{
+
 	Bind<Class1>().ToSelf().SetResolutionScope(DiResolutionScope.Singleton);
 	Bind<IInterface1>().To<Interface1_Impl1>().SetResolutionScope(DiResolutionScope.Singleton);
 	
@@ -54,7 +53,7 @@ protected override void AddServiceRegistrations()
 	Bind<ICircularReferenceTestInterface2>().To<CircularReferenceTestInterface2_Impl>().SetResolutionScope(DiResolutionScope.Singleton);
 	
 	#endregion
-}
+
 `
       
 ## File Based Configuration
