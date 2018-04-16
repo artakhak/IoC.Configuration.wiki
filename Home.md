@@ -60,8 +60,11 @@ Here is an example of configuring and starting the container:
 TestsSharedLibrary.TestsHelper.SetupLogger();
 
 var diContainerBuilder = new DiContainerBuilder.DiContainerBuilder();
+
 using (var containerInfo = diContainerBuilder.StartFileBasedDi(
+
                                     new FileBasedConfigurationFileContentsProvider(
+
                                         Path.Combine(Helpers.TestsEntryAssemblyFolder, "IoCConfiguration1.xml")),
                                     Helpers.TestsEntryAssemblyFolder,
                                     (sender, e) =>
