@@ -30,7 +30,7 @@ Example of configuration file is shown below.
 
 Here is an example of configuring and starting the container:
 
-![](http://oroptimizer.com/IoC.Configuration/GitHubDocs/FileBaseConfiguration1.png)
+![](http://oroptimizer.com/IoC.Configuration/GitHubDocs/FileBasedConfiguration1.png)
 
 **The configuration file IoCConfiguration1.xml**
 
