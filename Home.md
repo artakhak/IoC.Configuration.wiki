@@ -657,4 +657,9 @@ Here is an example of configuring and starting the container:
 </iocConfiguration>
 
 ## Code Based Configuration
-Details will be available soon.
+Code based configuration is pretty similar to file based configuration, except there is no configuration file. 
+All dependencies are bound in IoC.Configuration modules (i.e., instances IoC.Configuration.DiContainer.IDiModule) native modules (e.g., instances of  Autofac.AutofacModule or Ninject.Modules.NinjectModule)
+
+Here is an example ofcode based configuration.
+
+![](http://oroptimizer.com/IoC.Configuration/GitHubDocs/CodeBasedConfiguration1.png)
