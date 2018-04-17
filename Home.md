@@ -75,26 +75,7 @@ Example of configuration file is shown below.
 
 Here is an example of configuring and starting the container:
 
-`
-
-OROptimizer.Diagnostics.Log.LogHelper.RegisterContext(new LogHelper4TestsContext());
-
-var diContainerBuilder = new DiContainerBuilder.DiContainerBuilder();
-
-using (var containerInfo = diContainerBuilder.StartFileBasedDi(
-
-                                    new FileBasedConfigurationFileContentsProvider(
-                                        Path.Combine(Helpers.TestsEntryAssemblyFolder, "IoCConfiguration1.xml")),
-                                    Helpers.TestsEntryAssemblyFolder,
-                                    (sender, e) =>
-                                    {
-                                        // Replace some elements in e.XmlDocument if needed, before the configuration is loaded.
-                                    })
-                                   .WithoutPresetDiContainer()
-                                   .AddAdditionalDiModules(new TestDiModule())
-                                   .RegisterModules()
-                                   .Start())        
-    Assert.IsNotNull(containerInfo.DiContainer.Resolve<IInterface6>());`
+![](oroptimizer.com/IoC.Configuration/GitHubDocs/FileBaseConfiguration1.png)
 
 **The configuration file IoCConfiguration1.xml**
 
