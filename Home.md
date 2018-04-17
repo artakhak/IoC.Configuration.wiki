@@ -9,9 +9,13 @@ Example of code based binding specification is:
 Bind<IInterface5>().OnlyIfNotRegistered().To<Interface5_Impl1>().SetResolutionScope(DiResolutionScope.ScopeLifetime);
 ## Configuration
 Dependency injection can be configured either using file based or code based configuration builder.
+
 Bindings can be specified in three different ways:
--In configuration file (for file based configuration only)
--Using native modules (for example using Autofac and Ninject modules). 
+
+-In configuration file (for file based configuration only).
+
+-Using native modules (for example using Autofac and Ninject modules).
+ 
 -By extending the class  IoC.Configuration.DiContainer.ModuleAbstr and overriding the method AddServiceRegistrations() or by implementing IoC.Configuration.IDiModule.
 
 In file based configuration, the modules (Autofac, Ninject, or implementations of IoC.Configuration.IDiModule) can be specified in configuration file in element iocConfiguration/dependencyInjection/modules/module
