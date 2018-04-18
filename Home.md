@@ -671,3 +671,5 @@ Here is an example ofcode based configuration.
 Both native modules ((e.g., subclasses of Autofac.AutofacModule or Ninject.Modules.NinjectModule)) and IoC.Configuration modules can be specified in configuration files. 
 
 Here is an xample from configuration file above which has both native and container agnostic IoC.Configuration modules.
+
+![](http://oroptimizer.com/IoC.Configuration/GitHubDocs/NativeModulesInConfigurationFile.png)
