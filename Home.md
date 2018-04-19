@@ -1,1 +1,1 @@
-See README file
+Documentation is in README file.
